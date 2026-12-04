@@ -1,4 +1,5 @@
 site_name: Saiblo Wiki
+site_url: https://docs.saiblo.net/
 nav:
 - 首页: index.md
 - 用户手册: user/user.md
@@ -66,15 +67,25 @@ markdown_extensions:
           anchor_linenums: true
     - pymdownx.inlinehilite
     - pymdownx.snippets
-    - pymdownx.superfences
+    - pymdownx.superfences:
+          custom_fences:
+              - name: mermaid
+                class: mermaid
+                format: !!python/name:pymdownx.superfences.fence_code_format
 
 extra_javascript:
-    - https://polyfill.io/v3/polyfill.min.js?features=es6
+    - javascripts/mathjax.js
     - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
-    - https://unpkg.com/mermaid@9/dist/mermaid.min.js
+
+plugins:
+    - search:
+          lang:
+              - zh
+              - en
 
 theme:
     name: material
+    language: zh
 
 # To run locally:
 #     pip install mkdocs
