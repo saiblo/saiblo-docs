@@ -20,7 +20,7 @@
 
 如果你查阅一下相关文献和资料，就会发现某些棋盘规模下的四子棋游戏是具有必胜策略的，一个典型的例子是 $6$ 行 $7$ 列棋盘。
 
-在 1987 年，美国计算机学家 [James Dow Allen](http://fabpedigree.com/james/index.htm) 首先提出了该棋盘下的算法策略，在该策略下先手一方可以保证不输，后手一方最多可以拿到平局。仅在几周之后，荷兰计算机科学家 [Victor Allis](http://chessprogramming.wikispaces.com/Victor+Allis) 也宣布独立地完成了四子棋必胜策略的工作并发表了[相关论文](https://oeis.org/A090224/a090224.pdf)。
+在 1987 年，美国计算机学家 [James Dow Allen](http://fabpedigree.com/james/index.htm) 首先提出了该棋盘下的算法策略，在该策略下先手一方可以保证不输，后手一方最多可以拿到平局。仅在几周之后，荷兰计算机科学家 [Victor Allis](https://chessprogramming.org/Victor_Allis) 也宣布独立地完成了四子棋必胜策略的工作并发表了[相关论文](https://oeis.org/A090224/a090224.pdf)。
 
 由于我们实验的评测方法是让大家的策略与己有的样例策略进行对弈，所以如果某一策略完全使用了必胜算法，将造成评测结果没有实际意义，因此我们对规则进行了如下改进：
 

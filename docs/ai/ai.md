@@ -14,7 +14,7 @@
 
 ## 使用SDK进行AI的编写
 
-对于刚上手的AI编写者，请先在阅读并理解游戏规则的基础上，进一步阅读对应语言所提供的的SDK说明文档及其他相关文档，这些文档会位于游戏包中。以SnakeGo游戏为例
+对于刚上手的AI编写者，请先在阅读并理解游戏规则的基础上，进一步阅读对应语言所提供的 SDK 说明文档及其他相关文档，这些文档会位于游戏包中。以SnakeGo游戏为例
 
 <img src="img/image-20220117165144889.png" style="zoom:80%;" />
 
@@ -68,20 +68,19 @@ elif ... # 其他情况，略
 
 ```python
 # 使用广度优先搜索方法来寻找最短路径
+from collections import deque
+
 def bfs(start, end, map):
-    queue = [start] # 使用队列来存储待访问的节点
-    visited = set() # 使用集合来存储已经访问过的节点，我们不希望重复访问节点
-    path = [] # 存储当前路径
+    queue = deque([(start, [start])]) # 使用队列存储 (当前节点, 从起点到当前节点的路径)
+    visited = {start} # 使用集合存储已经访问过的节点，避免重复访问
     while queue:
-        cur = queue.pop(0) # 取出队列的第一个节点，作为当前搜索的节点
-        path.append(cur) # 将当前节点加入路径
+        cur, path = queue.popleft() # 取出队首节点及其路径
         if cur == end:
             return path
-        for next in get_next(cur, map): # 请思考get_next函数的实现
-            if next not in visited:
-                queue.append(next) # 将下一个节点加入队列
-                visited.add(next) # 将下一个节点加入已访问集合
-        path.pop() # 回溯
+        for next_node in get_next(cur, map): # 请思考get_next函数的实现
+            if next_node not in visited:
+                visited.add(next_node) # 标记为已访问
+                queue.append((next_node, path + [next_node])) # 将下一节点及对应路径加入队列
     return [] # 无法到达终点，返回空路径
 ```
 
@@ -134,7 +133,7 @@ AI添加完调试输出语句后，进行在线评测，在对局页面右侧、
 - 玩家人数：游戏所需AI个数，可根据游戏的具体情况进行设置
 - 监听端口：本调试工具基于TCP Socket提供本地AI连接与游戏运行支持，在运行时需要指定监听端口号，可指定也可随机生成
 - 逻辑启动脚本路径：游戏包的逻辑代码也会提供一个类似于`run_logic.sh`的逻辑运行脚本或者使用Pyinstaller生成的可执行文件，点开右侧省略号选择该运行脚本即可
-- 输出目录：评测机日志、回访文件等生成的文件路径，默认位于当前运行文件夹下
+- 输出目录：评测机日志、回放文件等生成的文件路径，默认位于当前运行文件夹下
 - 对局配置文件路径：需指定一个类型为`json`的对局配置文件，包含该对局的初始配置信息，不填则为默认配置信息
 
 ### 进行评测
